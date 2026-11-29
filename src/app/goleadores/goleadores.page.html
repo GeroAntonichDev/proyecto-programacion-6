@@ -56,7 +56,7 @@
   @if (!cargando && !error) {
     <ion-list class="ion-margin-top">
       <!-- COMPONENTE: ion-item-sliding -->
-      <ng-container *ngFor="let jugador of goleadoresOrdenados; let i = $index">
+      <ng-container *ngFor="let jugador of goleadoresOrdenados; let i = index">
         <ion-item-sliding>
           <ion-item>
             <ion-badge slot="start" color="medium" class="rank-badge">{{ i + 1 }}</ion-badge>

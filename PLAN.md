@@ -21,7 +21,12 @@ Antes de nombrar cualquier rama, carpeta, archivo, clase, función, variable, í
 ## Fases
 
 - **Fase 0 ✅** — Copia base sin `.git`, `git init -b main`, configuración de autoría, creación de este `PLAN.md`.
-- **Fase 1 — Repo remoto y commit base** → `chore: inicializar Fútbol Total desde la base futbol-app`
+- **Fase 1 ✅** — Repo remoto y commit base → `872bb8e chore: inicializar Fútbol Total desde la base futbol-app`.
+- **Fase 2 ✅** — Estructura y navegación → `97aaa58 refactor: renombrar tabs, páginas e íconos propios`.
+- **Fase 3 ✅** — Servicios y environments → `93b5f08 refactor: renombrar servicios e inyectar dependencias por constructor`.
+- **Fase 4 ✅** — Componentes e integración → `d914f3a refactor: renombrar handlers y usar *ngFor en los listados`.
+- **Fase 5 ✅** — Datos JSON: se mantuvieron los nombres y el contenido elegido por el usuario; se validaron los 3 archivos y las URLs.
+- **Fase 1 (detalle) — Repo remoto y commit base** → `chore: inicializar Fútbol Total desde la base futbol-app`
   - Preguntar: descripción del repo, nombre del paquete npm, `appId` de Capacitor, nombre en `ionic.config.json`.
   - Crear repo público vía API, `git remote add origin` sin token, ajustar `package.json`, `capacitor.config.ts`, `ionic.config.json`, `src/index.html`. Push.
 - **Fase 2 — Estructura y navegación** (indicador 1) → `refactor: renombrar tabs, páginas e íconos propios`
