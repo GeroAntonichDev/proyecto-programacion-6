@@ -1,12 +1,12 @@
 <ion-header>
   <ion-toolbar color="primary">
-    <ion-title>Posiciones</ion-title>
+    <ion-title>Tabla</ion-title>
   </ion-toolbar>
 </ion-header>
 
 <ion-content class="ion-padding">
   <!-- COMPONENTE: ion-refresher -->
-  <ion-refresher slot="fixed" (ionRefresh)="cargarPosiciones($event)">
+  <ion-refresher slot="fixed" (ionRefresh)="recargarTabla($event)">
     <ion-refresher-content pullingText="Actualizar tabla" refreshingSpinner="crescent">
     </ion-refresher-content>
   </ion-refresher>
@@ -14,15 +14,15 @@
   <!-- COMPONENTE: ion-searchbar -->
   <ion-searchbar
     [value]="busqueda"
-    (ionInput)="onBusqueda($event)"
+    (ionInput)="filtrarPorTexto($event)"
     placeholder="Buscar equipo..."
     [debounce]="200">
   </ion-searchbar>
 
   <!-- INDICADOR DE CARGA: ion-skeleton-text -->
-  @if (isLoading) {
+  @if (cargando) {
     <ion-list>
-      @for (item of [1, 2, 3, 4, 5, 6]; track $index) {
+      <ng-container *ngFor="let item of [1, 2, 3, 4, 5, 6]">
         <ion-item>
           <ion-skeleton-text slot="start" [animated]="true" style="width: 24px;"></ion-skeleton-text>
           <ion-skeleton-text
@@ -35,17 +35,17 @@
           </ion-label>
           <ion-skeleton-text slot="end" [animated]="true" style="width: 40px;"></ion-skeleton-text>
         </ion-item>
-      }
+      </ng-container>
     </ion-list>
   }
 
   <!-- MENSAJE DE ERROR -->
-  @if (!isLoading && errorMessage) {
+  @if (!cargando && error) {
     <div class="error-box ion-text-center ion-padding">
       <ion-icon name="alert-circle-outline" color="danger" class="error-icon"></ion-icon>
       <h2>No se pudo cargar la tabla</h2>
-      <p>{{ errorMessage }}</p>
-      <ion-button color="primary" fill="outline" (click)="cargarPosiciones()">
+      <p>{{ error }}</p>
+      <ion-button color="primary" fill="outline" (click)="recargarTabla()">
         <ion-icon slot="start" name="refresh-outline"></ion-icon>
         Reintentar
       </ion-button>
@@ -53,7 +53,7 @@
   }
 
   <!-- TABLA DE POSICIONES -->
-  @if (!isLoading && !errorMessage) {
+  @if (!cargando && !error) {
     <div>
       <ion-grid class="table-grid">
         <!-- COMPONENTE: ion-grid / ion-row / ion-col -->
@@ -65,15 +65,15 @@
           <ion-col size="3" class="ion-text-center">PTS</ion-col>
         </ion-row>
 
-        @for (fila of posicionesFiltradas; track fila.equipo) {
+        <ng-container *ngFor="let fila of tablaFiltrada">
           <ion-row class="table-row ion-align-items-center">
             <ion-col size="1">
-              <ion-badge [color]="colorPosicion(fila.posicion)">{{ fila.posicion }}</ion-badge>
+              <ion-badge [color]="colorPuesto(fila.posicion)">{{ fila.posicion }}</ion-badge>
             </ion-col>
 
             <ion-col size="6" class="team-cell">
-              <ion-avatar [style.background]="getColor(fila.equipo)" class="mini-avatar">
-                <span class="avatar-initials">{{ getInitials(fila.equipo) }}</span>
+              <ion-avatar [style.background]="colorEquipo(fila.equipo)" class="mini-avatar">
+                <span class="avatar-initials">{{ iniciales(fila.equipo) }}</span>
               </ion-avatar>
               <span class="team-name-table">{{ fila.equipo }}</span>
             </ion-col>
@@ -86,7 +86,7 @@
               <ion-badge color="primary">{{ fila.pts }}</ion-badge>
             </ion-col>
           </ion-row>
-        }
+        </ng-container>
       </ion-grid>
 
       <!-- COMPONENTE: ion-chip -->

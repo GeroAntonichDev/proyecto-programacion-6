@@ -6,7 +6,7 @@
 
 <ion-content class="ion-padding">
   <!-- COMPONENTE: ion-refresher -->
-  <ion-refresher slot="fixed" (ionRefresh)="cargarPartidos($event)">
+  <ion-refresher slot="fixed" (ionRefresh)="recargarPartidos($event)">
     <ion-refresher-content pullingText="Actualizar marcadores" refreshingSpinner="crescent">
     </ion-refresher-content>
   </ion-refresher>
@@ -14,13 +14,13 @@
   <!-- COMPONENTE: ion-searchbar -->
   <ion-searchbar
     [value]="busqueda"
-    (ionInput)="onBusqueda($event)"
+    (ionInput)="filtrarPorTexto($event)"
     placeholder="Buscar equipo..."
     [debounce]="200">
   </ion-searchbar>
 
   <!-- COMPONENTE: ion-segment -->
-  <ion-segment [value]="filtroEstado" (ionChange)="onFiltroChange($event)">
+  <ion-segment [value]="filtroEstado" (ionChange)="filtrarPorEstado($event)">
     <ion-segment-button value="todos">
       <ion-label>Todos</ion-label>
     </ion-segment-button>
@@ -36,9 +36,9 @@
   </ion-segment>
 
   <!-- INDICADOR DE CARGA: ion-skeleton-text -->
-  @if (isLoading) {
+  @if (cargando) {
     <div class="ion-margin-top">
-      @for (item of [1, 2, 3]; track $index) {
+      <ng-container *ngFor="let item of [1, 2, 3]">
         <ion-card>
           <ion-card-content>
             <ion-skeleton-text [animated]="true" style="width: 40%; margin: 0 auto 12px;"></ion-skeleton-text>
@@ -49,17 +49,17 @@
             </div>
           </ion-card-content>
         </ion-card>
-      }
+      </ng-container>
     </div>
   }
 
   <!-- MENSAJE DE ERROR -->
-  @if (!isLoading && errorMessage) {
+  @if (!cargando && error) {
     <div class="error-box ion-text-center ion-padding">
       <ion-icon name="alert-circle-outline" color="danger" class="error-icon"></ion-icon>
       <h2>No se pudieron cargar los partidos</h2>
-      <p>{{ errorMessage }}</p>
-      <ion-button color="primary" fill="outline" (click)="cargarPartidos()">
+      <p>{{ error }}</p>
+      <ion-button color="primary" fill="outline" (click)="recargarPartidos()">
         <ion-icon slot="start" name="refresh-outline"></ion-icon>
         Reintentar
       </ion-button>
@@ -67,7 +67,7 @@
   }
 
   <!-- SIN RESULTADOS -->
-  @if (!isLoading && !errorMessage && partidosFiltrados.length === 0) {
+  @if (!cargando && !error && partidosFiltrados.length === 0) {
     <div class="ion-text-center ion-padding">
       <ion-icon name="football-outline" color="medium" class="error-icon"></ion-icon>
       <p>No hay partidos que coincidan con el filtro.</p>
@@ -75,22 +75,22 @@
   }
 
   <!-- LISTADO DE PARTIDOS -->
-  @if (!isLoading && !errorMessage && partidosFiltrados.length > 0) {
+  @if (!cargando && !error && partidosFiltrados.length > 0) {
     <div>
-      @for (partido of partidosFiltrados; track partido.id) {
+      <ng-container *ngFor="let partido of partidosFiltrados">
         <ion-card>
           <ion-card-content>
             <div class="ion-text-center ion-margin-bottom">
-              <ion-badge [color]="estadoColor(partido.estado)">
-                {{ estadoTexto(partido) }}
+              <ion-badge [color]="colorEstado(partido.estado)">
+                {{ textoEstado(partido) }}
               </ion-badge>
             </div>
 
             <ion-grid>
               <ion-row class="ion-align-items-center ion-text-center">
                 <ion-col size="4">
-                  <ion-avatar [style.background]="getColor(partido.local)" class="team-avatar">
-                    <span class="avatar-initials">{{ getInitials(partido.local) }}</span>
+                  <ion-avatar [style.background]="colorEquipo(partido.local)" class="team-avatar">
+                    <span class="avatar-initials">{{ iniciales(partido.local) }}</span>
                   </ion-avatar>
                   <p class="team-name">{{ partido.local }}</p>
                 </ion-col>
@@ -107,8 +107,8 @@
                 </ion-col>
 
                 <ion-col size="4">
-                  <ion-avatar [style.background]="getColor(partido.visitante)" class="team-avatar">
-                    <span class="avatar-initials">{{ getInitials(partido.visitante) }}</span>
+                  <ion-avatar [style.background]="colorEquipo(partido.visitante)" class="team-avatar">
+                    <span class="avatar-initials">{{ iniciales(partido.visitante) }}</span>
                   </ion-avatar>
                   <p class="team-name">{{ partido.visitante }}</p>
                 </ion-col>
@@ -122,7 +122,7 @@
             </div>
           </ion-card-content>
         </ion-card>
-      }
+      </ng-container>
     </div>
   }
 </ion-content>

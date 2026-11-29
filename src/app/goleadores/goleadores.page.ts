@@ -12,8 +12,8 @@ export class GoleadoresPage implements OnInit {
   private readonly colores = ['#3880ff', '#3dc2ff', '#5260ff', '#2dd36f', '#ffc409', '#eb445a', '#92949c'];
 
   goleadores: Goleador[] = [];
-  isLoading = true;
-  errorMessage: string | null = null;
+  cargando = true;
+  error: string | null = null;
   criterio: 'goles' | 'asistencias' = 'goles';
   toastOpen = false;
   toastMessage = '';
@@ -21,25 +21,25 @@ export class GoleadoresPage implements OnInit {
   constructor(private readonly goleadoresService: GoleadoresService) {}
 
   ngOnInit(): void {
-    this.cargarGoleadores();
+    this.recargarGoleadores();
   }
 
-  cargarGoleadores(event?: any): void {
-    this.isLoading = true;
-    this.errorMessage = null;
+  recargarGoleadores(event?: any): void {
+    this.cargando = true;
+    this.error = null;
 
     this.goleadoresService.getGoleadores().subscribe({
       next: (data) => {
         this.goleadores = data;
-        this.isLoading = false;
+        this.cargando = false;
         if (event) {
           event.target.complete();
         }
       },
       error: () => {
-        this.errorMessage =
+        this.error =
           'No se pudo cargar la tabla de goleadores. Verificá tu conexión e intentá de nuevo.';
-        this.isLoading = false;
+        this.cargando = false;
         if (event) {
           event.target.complete();
         }
@@ -47,7 +47,7 @@ export class GoleadoresPage implements OnInit {
     });
   }
 
-  onCriterioChange(event: any): void {
+  cambiarCriterio(event: any): void {
     this.criterio = event.detail.value;
   }
 
@@ -62,7 +62,7 @@ export class GoleadoresPage implements OnInit {
     this.toastOpen = true;
   }
 
-  getInitials(nombre: string): string {
+  iniciales(nombre: string): string {
     return nombre
       .split(' ')
       .slice(0, 2)
@@ -71,7 +71,7 @@ export class GoleadoresPage implements OnInit {
       .toUpperCase();
   }
 
-  getColor(nombre: string): string {
+  colorEquipo(nombre: string): string {
     let suma = 0;
     for (let i = 0; i < nombre.length; i++) {
       suma += nombre.charCodeAt(i);

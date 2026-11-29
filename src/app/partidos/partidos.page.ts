@@ -12,33 +12,33 @@ export class PartidosPage implements OnInit {
   private readonly colores = ['#3880ff', '#3dc2ff', '#5260ff', '#2dd36f', '#ffc409', '#eb445a', '#92949c'];
 
   partidos: Partido[] = [];
-  isLoading = true;
-  errorMessage: string | null = null;
+  cargando = true;
+  error: string | null = null;
   filtroEstado = 'todos';
   busqueda = '';
 
   constructor(private readonly partidosService: PartidosService) {}
 
   ngOnInit(): void {
-    this.cargarPartidos();
+    this.recargarPartidos();
   }
 
-  cargarPartidos(event?: any): void {
-    this.isLoading = true;
-    this.errorMessage = null;
+  recargarPartidos(event?: any): void {
+    this.cargando = true;
+    this.error = null;
 
     this.partidosService.getPartidos().subscribe({
       next: (data) => {
         this.partidos = data;
-        this.isLoading = false;
+        this.cargando = false;
         if (event) {
           event.target.complete();
         }
       },
       error: () => {
-        this.errorMessage =
+        this.error =
           'No se pudieron cargar los partidos. Verificá tu conexión e intentá de nuevo.';
-        this.isLoading = false;
+        this.cargando = false;
         if (event) {
           event.target.complete();
         }
@@ -46,11 +46,11 @@ export class PartidosPage implements OnInit {
     });
   }
 
-  onFiltroChange(event: any): void {
+  filtrarPorEstado(event: any): void {
     this.filtroEstado = event.detail.value;
   }
 
-  onBusqueda(event: any): void {
+  filtrarPorTexto(event: any): void {
     this.busqueda = event.detail.value ?? '';
   }
 
@@ -67,7 +67,7 @@ export class PartidosPage implements OnInit {
     });
   }
 
-  estadoTexto(partido: Partido): string {
+  textoEstado(partido: Partido): string {
     switch (partido.estado) {
       case 'en_vivo':
         return `EN VIVO · ${partido.minuto}`;
@@ -78,7 +78,7 @@ export class PartidosPage implements OnInit {
     }
   }
 
-  estadoColor(estado: string): string {
+  colorEstado(estado: string): string {
     switch (estado) {
       case 'en_vivo':
         return 'danger';
@@ -89,7 +89,7 @@ export class PartidosPage implements OnInit {
     }
   }
 
-  getInitials(nombre: string): string {
+  iniciales(nombre: string): string {
     return nombre
       .split(' ')
       .slice(0, 2)
@@ -98,7 +98,7 @@ export class PartidosPage implements OnInit {
       .toUpperCase();
   }
 
-  getColor(nombre: string): string {
+  colorEquipo(nombre: string): string {
     let suma = 0;
     for (let i = 0; i < nombre.length; i++) {
       suma += nombre.charCodeAt(i);
