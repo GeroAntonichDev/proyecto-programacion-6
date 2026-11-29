@@ -3,12 +3,12 @@ import { PosicionesService } from '../services/posiciones.service';
 import { Posicion } from '../models/futbol.models';
 
 @Component({
-  selector: 'app-posiciones',
-  templateUrl: './posiciones.page.html',
-  styleUrls: ['./posiciones.page.scss'],
+  selector: 'app-tabla',
+  templateUrl: './tabla.page.html',
+  styleUrls: ['./tabla.page.scss'],
   standalone: false,
 })
-export class PosicionesPage implements OnInit {
+export class TablaPage implements OnInit {
   private readonly posicionesService = inject(PosicionesService);
   private readonly colores = ['#3880ff', '#3dc2ff', '#5260ff', '#2dd36f', '#ffc409', '#eb445a', '#92949c'];
 

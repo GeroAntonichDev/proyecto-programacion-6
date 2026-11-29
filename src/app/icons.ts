@@ -13,7 +13,7 @@ import {
 
 // Registra localmente solo los íconos que usa la app.
 // Así <ion-icon> no hace una petición HTTP por cada ícono.
-export function registerIcons(): void {
+export function registrarIconos(): void {
   addIcons({
     alertCircleOutline,
     calendarOutline,

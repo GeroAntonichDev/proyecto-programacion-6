@@ -12,8 +12,8 @@ const routes: Routes = [
         loadChildren: () => import('../partidos/partidos.module').then(m => m.PartidosPageModule)
       },
       {
-        path: 'posiciones',
-        loadChildren: () => import('../posiciones/posiciones.module').then(m => m.PosicionesPageModule)
+        path: 'tabla',
+        loadChildren: () => import('../tabla/tabla.module').then(m => m.TablaPageModule)
       },
       {
         path: 'goleadores',

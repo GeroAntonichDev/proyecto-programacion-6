@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { registerIcons } from './icons';
+import { registrarIconos } from './icons';
 
 @Component({
   selector: 'app-root',
@@ -9,6 +9,6 @@ import { registerIcons } from './icons';
 })
 export class AppComponent {
   constructor() {
-    registerIcons();
+    registrarIconos();
   }
 }
