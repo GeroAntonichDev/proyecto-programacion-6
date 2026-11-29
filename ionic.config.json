@@ -1,0 +1,7 @@
+{
+  "name": "futbol-total",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
