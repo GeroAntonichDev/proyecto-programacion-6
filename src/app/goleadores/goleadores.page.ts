@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { GoleadoresService } from '../services/goleadores.service';
 import { Goleador } from '../models/futbol.models';
 
@@ -9,7 +9,6 @@ import { Goleador } from '../models/futbol.models';
   standalone: false,
 })
 export class GoleadoresPage implements OnInit {
-  private readonly goleadoresService = inject(GoleadoresService);
   private readonly colores = ['#3880ff', '#3dc2ff', '#5260ff', '#2dd36f', '#ffc409', '#eb445a', '#92949c'];
 
   goleadores: Goleador[] = [];
@@ -18,6 +17,8 @@ export class GoleadoresPage implements OnInit {
   criterio: 'goles' | 'asistencias' = 'goles';
   toastOpen = false;
   toastMessage = '';
+
+  constructor(private readonly goleadoresService: GoleadoresService) {}
 
   ngOnInit(): void {
     this.cargarGoleadores();

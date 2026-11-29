@@ -1,6 +1,6 @@
-import { Component, OnInit, inject } from '@angular/core';
-import { PosicionesService } from '../services/posiciones.service';
-import { Posicion } from '../models/futbol.models';
+import { Component, OnInit } from '@angular/core';
+import { TablaService } from '../services/tabla.service';
+import { FilaTabla } from '../models/futbol.models';
 
 @Component({
   selector: 'app-tabla',
@@ -9,13 +9,14 @@ import { Posicion } from '../models/futbol.models';
   standalone: false,
 })
 export class TablaPage implements OnInit {
-  private readonly posicionesService = inject(PosicionesService);
   private readonly colores = ['#3880ff', '#3dc2ff', '#5260ff', '#2dd36f', '#ffc409', '#eb445a', '#92949c'];
 
-  posiciones: Posicion[] = [];
+  posiciones: FilaTabla[] = [];
   isLoading = true;
   errorMessage: string | null = null;
   busqueda = '';
+
+  constructor(private readonly tablaService: TablaService) {}
 
   ngOnInit(): void {
     this.cargarPosiciones();
@@ -25,7 +26,7 @@ export class TablaPage implements OnInit {
     this.isLoading = true;
     this.errorMessage = null;
 
-    this.posicionesService.getPosiciones().subscribe({
+    this.tablaService.getTabla().subscribe({
       next: (data) => {
         this.posiciones = data;
         this.isLoading = false;
@@ -48,7 +49,7 @@ export class TablaPage implements OnInit {
     this.busqueda = event.detail.value ?? '';
   }
 
-  get posicionesFiltradas(): Posicion[] {
+  get posicionesFiltradas(): FilaTabla[] {
     const texto = this.busqueda.trim().toLowerCase();
     if (!texto) {
       return this.posiciones;

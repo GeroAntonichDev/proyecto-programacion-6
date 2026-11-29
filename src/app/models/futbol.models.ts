@@ -12,7 +12,7 @@ export interface Partido {
   estadio: string;
 }
 
-export interface Posicion {
+export interface FilaTabla {
   posicion: number;
   equipo: string;
   pj: number;

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { PartidosService } from '../services/partidos.service';
 import { Partido } from '../models/futbol.models';
 
@@ -9,7 +9,6 @@ import { Partido } from '../models/futbol.models';
   standalone: false,
 })
 export class PartidosPage implements OnInit {
-  private readonly partidosService = inject(PartidosService);
   private readonly colores = ['#3880ff', '#3dc2ff', '#5260ff', '#2dd36f', '#ffc409', '#eb445a', '#92949c'];
 
   partidos: Partido[] = [];
@@ -17,6 +16,8 @@ export class PartidosPage implements OnInit {
   errorMessage: string | null = null;
   filtroEstado = 'todos';
   busqueda = '';
+
+  constructor(private readonly partidosService: PartidosService) {}
 
   ngOnInit(): void {
     this.cargarPartidos();
