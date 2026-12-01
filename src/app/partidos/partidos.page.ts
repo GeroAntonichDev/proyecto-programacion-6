@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { PartidosService } from '../services/partidos.service';
 import { Partido } from '../models/futbol.models';
 
@@ -17,7 +17,10 @@ export class PartidosPage implements OnInit {
   filtroEstado = 'todos';
   busqueda = '';
 
-  constructor(private readonly partidosService: PartidosService) {}
+  constructor(
+    private readonly partidosService: PartidosService,
+    private readonly cdr: ChangeDetectorRef
+  ) {}
 
   ngOnInit(): void {
     this.recargarPartidos();
@@ -31,6 +34,7 @@ export class PartidosPage implements OnInit {
       next: (data) => {
         this.partidos = data;
         this.cargando = false;
+        this.cdr.detectChanges();
         if (event) {
           event.target.complete();
         }
@@ -39,6 +43,7 @@ export class PartidosPage implements OnInit {
         this.error =
           'No se pudieron cargar los partidos. Verificá tu conexión e intentá de nuevo.';
         this.cargando = false;
+        this.cdr.detectChanges();
         if (event) {
           event.target.complete();
         }

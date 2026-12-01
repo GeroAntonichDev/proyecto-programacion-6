@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { GoleadoresService } from '../services/goleadores.service';
 import { Goleador } from '../models/futbol.models';
 
@@ -18,7 +18,10 @@ export class GoleadoresPage implements OnInit {
   toastOpen = false;
   toastMessage = '';
 
-  constructor(private readonly goleadoresService: GoleadoresService) {}
+  constructor(
+    private readonly goleadoresService: GoleadoresService,
+    private readonly cdr: ChangeDetectorRef
+  ) {}
 
   ngOnInit(): void {
     this.recargarGoleadores();
@@ -32,6 +35,7 @@ export class GoleadoresPage implements OnInit {
       next: (data) => {
         this.goleadores = data;
         this.cargando = false;
+        this.cdr.detectChanges();
         if (event) {
           event.target.complete();
         }
@@ -40,6 +44,7 @@ export class GoleadoresPage implements OnInit {
         this.error =
           'No se pudo cargar la tabla de goleadores. Verificá tu conexión e intentá de nuevo.';
         this.cargando = false;
+        this.cdr.detectChanges();
         if (event) {
           event.target.complete();
         }

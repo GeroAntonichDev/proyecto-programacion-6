@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit } from '@angular/core';
 import { TablaService } from '../services/tabla.service';
 import { FilaTabla } from '../models/futbol.models';
 
@@ -16,7 +16,10 @@ export class TablaPage implements OnInit {
   error: string | null = null;
   busqueda = '';
 
-  constructor(private readonly tablaService: TablaService) {}
+  constructor(
+    private readonly tablaService: TablaService,
+    private readonly cdr: ChangeDetectorRef
+  ) {}
 
   ngOnInit(): void {
     this.recargarTabla();
@@ -30,6 +33,7 @@ export class TablaPage implements OnInit {
       next: (data) => {
         this.posiciones = data;
         this.cargando = false;
+        this.cdr.detectChanges();
         if (event) {
           event.target.complete();
         }
@@ -38,6 +42,7 @@ export class TablaPage implements OnInit {
         this.error =
           'No se pudo cargar la tabla de posiciones. Verificá tu conexión e intentá de nuevo.';
         this.cargando = false;
+        this.cdr.detectChanges();
         if (event) {
           event.target.complete();
         }

@@ -57,6 +57,12 @@ npx cap sync
 |---|---|---|
 | ![Partidos - escritorio](docs/screenshots/captura-partidos-escritorio.png) | ![Tabla - escritorio](docs/screenshots/captura-tabla-escritorio.png) | ![Goleadores - escritorio](docs/screenshots/captura-goleadores-escritorio.png) |
 
+### Flujos y estados
+
+| Búsqueda | Filtro en vivo | Voto | Error y reintento |
+|---|---|---|---|
+| ![Búsqueda](docs/screenshots/flujo-busqueda.png) | ![Filtro](docs/screenshots/flujo-filtro.png) | ![Voto](docs/screenshots/flujo-voto.png) | ![Error](docs/screenshots/flujo-error.png) |
+
 ## Originalidad
 
 El proyecto es una idea propia: un tablero de liga de fútbol, distinto de los ejemplos propuestos en la consigna. La organización es propia:
