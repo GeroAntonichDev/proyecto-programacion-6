@@ -7,9 +7,15 @@
   </defs>
   <g filter="url(#shadow)">
     <g clip-path="url(#shield)">
-    <rect x="5.60" y="0" width="18.13" height="72" fill="#d81e2c"/>
-    <rect x="22.93" y="0" width="18.13" height="72" fill="#ffffff"/>
-    <rect x="40.27" y="0" width="18.13" height="72" fill="#d81e2c"/>
+    <rect x="5.60" y="0" width="6.58" height="72" fill="#f5c400"/>
+    <rect x="11.38" y="0" width="6.58" height="72" fill="#f5c400"/>
+    <rect x="17.16" y="0" width="6.58" height="72" fill="#f5c400"/>
+    <rect x="22.93" y="0" width="6.58" height="72" fill="#f5c400"/>
+    <rect x="28.71" y="0" width="6.58" height="72" fill="#111111"/>
+    <rect x="34.49" y="0" width="6.58" height="72" fill="#f5c400"/>
+    <rect x="40.27" y="0" width="6.58" height="72" fill="#f5c400"/>
+    <rect x="46.04" y="0" width="6.58" height="72" fill="#f5c400"/>
+    <rect x="51.82" y="0" width="6.58" height="72" fill="#f5c400"/>
     </g>
     <path d="M32 3 L58 10 V33 C58 50 46 62 32 68 C18 62 6 50 6 33 V10 Z" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linejoin="round"/>
     <path d="M32 3 L58 10 V33 C58 50 46 62 32 68 C18 62 6 50 6 33 V10 Z" fill="none" stroke="#24372d" stroke-width="1" stroke-linejoin="round" opacity="0.55"/>

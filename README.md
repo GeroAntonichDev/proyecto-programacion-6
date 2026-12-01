@@ -16,7 +16,7 @@ No se usa una API externa. Los datos están en archivos JSON dentro de `src/asse
 | `posiciones.json` | Tabla de clasificación | Tabla |
 | `goleadores.json` | Goleadores y asistencias | Goleadores |
 
-Los registros de partidos y posiciones incluyen la ruta al escudo SVG de cada club en `src/assets/escudos/`: franjas verticales estilizadas con colores representativos. Si una imagen no carga, la interfaz conserva las iniciales como respaldo.
+Los registros de partidos y posiciones incluyen la ruta al escudo SVG de cada club en `src/assets/escudos/`: franjas estilizadas con colores representativos. Si una imagen no carga, la interfaz conserva las iniciales como respaldo.
 
 Cada fuente tiene su propio servicio en `src/app/services/` y la ruta base se define en `src/environments/environment.ts` y `src/environments/environment.prod.ts`.
 

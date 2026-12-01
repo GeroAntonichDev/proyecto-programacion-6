@@ -53,6 +53,19 @@
   },
   {
     "posicion": 5,
+    "equipo": "Sportivo Trinidense",
+    "pj": 12,
+    "pg": 6,
+    "pe": 3,
+    "pp": 3,
+    "gf": 18,
+    "gc": 15,
+    "dg": 3,
+    "pts": 21,
+    "escudo": "assets/escudos/sportivo-trinidense.svg"
+  },
+  {
+    "posicion": 6,
     "equipo": "Nacional",
     "pj": 12,
     "pg": 6,
@@ -65,7 +78,20 @@
     "escudo": "assets/escudos/nacional.svg"
   },
   {
-    "posicion": 6,
+    "posicion": 7,
+    "equipo": "Recoleta",
+    "pj": 12,
+    "pg": 5,
+    "pe": 4,
+    "pp": 3,
+    "gf": 16,
+    "gc": 14,
+    "dg": 2,
+    "pts": 19,
+    "escudo": "assets/escudos/recoleta.svg"
+  },
+  {
+    "posicion": 8,
     "equipo": "Sportivo Luqueño",
     "pj": 12,
     "pg": 5,
@@ -78,7 +104,20 @@
     "escudo": "assets/escudos/sportivo-luqueno.svg"
   },
   {
-    "posicion": 7,
+    "posicion": 9,
+    "equipo": "Sol de América",
+    "pj": 12,
+    "pg": 4,
+    "pe": 5,
+    "pp": 3,
+    "gf": 14,
+    "gc": 13,
+    "dg": 1,
+    "pts": 17,
+    "escudo": "assets/escudos/sol-de-america.svg"
+  },
+  {
+    "posicion": 10,
     "equipo": "Sportivo Ameliano",
     "pj": 12,
     "pg": 4,
@@ -91,7 +130,20 @@
     "escudo": "assets/escudos/sportivo-ameliano.svg"
   },
   {
-    "posicion": 8,
+    "posicion": 11,
+    "equipo": "2 de Mayo",
+    "pj": 12,
+    "pg": 4,
+    "pe": 3,
+    "pp": 5,
+    "gf": 13,
+    "gc": 15,
+    "dg": -2,
+    "pts": 15,
+    "escudo": "assets/escudos/2-de-mayo.svg"
+  },
+  {
+    "posicion": 12,
     "equipo": "River Plate",
     "pj": 12,
     "pg": 3,
@@ -104,7 +156,20 @@
     "escudo": "assets/escudos/river-plate.svg"
   },
   {
-    "posicion": 9,
+    "posicion": 13,
+    "equipo": "Guaireña",
+    "pj": 12,
+    "pg": 3,
+    "pe": 3,
+    "pp": 6,
+    "gf": 11,
+    "gc": 17,
+    "dg": -6,
+    "pts": 12,
+    "escudo": "assets/escudos/guairena.svg"
+  },
+  {
+    "posicion": 14,
     "equipo": "Tacuary",
     "pj": 12,
     "pg": 2,
@@ -117,7 +182,20 @@
     "escudo": "assets/escudos/tacuary.svg"
   },
   {
-    "posicion": 10,
+    "posicion": 15,
+    "equipo": "Resistencia",
+    "pj": 12,
+    "pg": 2,
+    "pe": 1,
+    "pp": 9,
+    "gf": 8,
+    "gc": 22,
+    "dg": -14,
+    "pts": 7,
+    "escudo": "assets/escudos/resistencia.svg"
+  },
+  {
+    "posicion": 16,
     "equipo": "General Caballero",
     "pj": 12,
     "pg": 1,
