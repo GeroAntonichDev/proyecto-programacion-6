@@ -7,11 +7,10 @@
   </defs>
   <g filter="url(#shadow)">
     <g clip-path="url(#shield)">
-    <rect x="5.60" y="0" width="11.20" height="72" fill="#d81e2c"/>
-    <rect x="16.00" y="0" width="11.20" height="72" fill="#ffffff"/>
-    <rect x="26.40" y="0" width="11.20" height="72" fill="#d81e2c"/>
-    <rect x="36.80" y="0" width="11.20" height="72" fill="#ffffff"/>
-    <rect x="47.20" y="0" width="11.20" height="72" fill="#d81e2c"/>
+    <rect x="5.60" y="0" width="13.80" height="72" fill="#1f4e9c"/>
+    <rect x="18.60" y="0" width="13.80" height="72" fill="#f5c400"/>
+    <rect x="31.60" y="0" width="13.80" height="72" fill="#1f4e9c"/>
+    <rect x="44.60" y="0" width="13.80" height="72" fill="#f5c400"/>
     </g>
     <path d="M32 3 L58 10 V33 C58 50 46 62 32 68 C18 62 6 50 6 33 V10 Z" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linejoin="round"/>
     <path d="M32 3 L58 10 V33 C58 50 46 62 32 68 C18 62 6 50 6 33 V10 Z" fill="none" stroke="#24372d" stroke-width="1" stroke-linejoin="round" opacity="0.55"/>
