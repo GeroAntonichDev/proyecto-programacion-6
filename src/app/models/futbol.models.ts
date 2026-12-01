@@ -10,6 +10,8 @@ export interface Partido {
   minuto: string;
   fecha: string;
   estadio: string;
+  escudo_local?: string;
+  escudo_visitante?: string;
 }
 
 export interface FilaTabla {
@@ -23,6 +25,7 @@ export interface FilaTabla {
   gc: number;
   dg: number;
   pts: number;
+  escudo?: string;
 }
 
 export interface Goleador {

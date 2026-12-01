@@ -71,6 +71,10 @@ export class TablaPage implements OnInit {
       .toUpperCase();
   }
 
+  quitarEscudo(fila: FilaTabla): void {
+    fila.escudo = undefined;
+  }
+
   colorEquipo(nombre: string): string {
     let suma = 0;
     for (let i = 0; i < nombre.length; i++) {

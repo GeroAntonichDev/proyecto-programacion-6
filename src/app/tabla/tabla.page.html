@@ -72,8 +72,18 @@
             </ion-col>
 
             <ion-col size="6" class="team-cell">
-              <ion-avatar [style.background]="colorEquipo(fila.equipo)" class="mini-avatar">
-                <span class="avatar-initials">{{ iniciales(fila.equipo) }}</span>
+              <ion-avatar
+                [style.background]="fila.escudo ? 'transparent' : colorEquipo(fila.equipo)"
+                class="mini-avatar">
+                @if (fila.escudo) {
+                  <img
+                    [src]="fila.escudo"
+                    [alt]="'Escudo de ' + fila.equipo"
+                    class="escudo"
+                    (error)="quitarEscudo(fila)" />
+                } @else {
+                  <span class="avatar-initials">{{ iniciales(fila.equipo) }}</span>
+                }
               </ion-avatar>
               <span class="team-name-table">{{ fila.equipo }}</span>
             </ion-col>

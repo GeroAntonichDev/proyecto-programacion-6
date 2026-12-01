@@ -103,6 +103,14 @@ export class PartidosPage implements OnInit {
       .toUpperCase();
   }
 
+  quitarEscudo(partido: Partido, lado: 'local' | 'visitante'): void {
+    if (lado === 'local') {
+      partido.escudo_local = undefined;
+    } else {
+      partido.escudo_visitante = undefined;
+    }
+  }
+
   colorEquipo(nombre: string): string {
     let suma = 0;
     for (let i = 0; i < nombre.length; i++) {

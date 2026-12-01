@@ -6,8 +6,16 @@
 
 .team-avatar {
   width: 52px;
-  height: 52px;
+  height: 56px;
   margin: 0 auto 6px;
+  border-radius: 10px;
+}
+
+.escudo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .avatar-initials {

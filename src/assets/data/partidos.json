@@ -8,7 +8,9 @@
     "estado": "en_vivo",
     "minuto": "75'",
     "fecha": "09/11/2026",
-    "estadio": "Manuel Ferreira"
+    "estadio": "Manuel Ferreira",
+    "escudo_local": "assets/escudos/olimpia.svg",
+    "escudo_visitante": "assets/escudos/cerro-porteno.svg"
   },
   {
     "id": 2,
@@ -19,7 +21,9 @@
     "estado": "en_vivo",
     "minuto": "32'",
     "fecha": "09/11/2026",
-    "estadio": "Dr. Nicolás Leoz"
+    "estadio": "Dr. Nicolás Leoz",
+    "escudo_local": "assets/escudos/libertad.svg",
+    "escudo_visitante": "assets/escudos/guarani.svg"
   },
   {
     "id": 3,
@@ -30,7 +34,9 @@
     "estado": "finalizado",
     "minuto": "90'",
     "fecha": "08/11/2026",
-    "estadio": "Arsenio Erico"
+    "estadio": "Arsenio Erico",
+    "escudo_local": "assets/escudos/nacional.svg",
+    "escudo_visitante": "assets/escudos/sportivo-luqueno.svg"
   },
   {
     "id": 4,
@@ -41,7 +47,9 @@
     "estado": "finalizado",
     "minuto": "90'",
     "fecha": "08/11/2026",
-    "estadio": "Luis Alfonso Giagni"
+    "estadio": "Luis Alfonso Giagni",
+    "escudo_local": "assets/escudos/sportivo-ameliano.svg",
+    "escudo_visitante": "assets/escudos/river-plate.svg"
   },
   {
     "id": 5,
@@ -52,7 +60,9 @@
     "estado": "finalizado",
     "minuto": "90'",
     "fecha": "07/11/2026",
-    "estadio": "Toribio Vargas"
+    "estadio": "Toribio Vargas",
+    "escudo_local": "assets/escudos/tacuary.svg",
+    "escudo_visitante": "assets/escudos/general-caballero.svg"
   },
   {
     "id": 6,
@@ -63,7 +73,9 @@
     "estado": "proximo",
     "minuto": "-",
     "fecha": "10/11/2026",
-    "estadio": "Martín Torres"
+    "estadio": "Martín Torres",
+    "escudo_local": "assets/escudos/sportivo-trinidense.svg",
+    "escudo_visitante": "assets/escudos/2-de-mayo.svg"
   },
   {
     "id": 7,
@@ -74,7 +86,9 @@
     "estado": "proximo",
     "minuto": "-",
     "fecha": "10/11/2026",
-    "estadio": "Roque Battilana"
+    "estadio": "Roque Battilana",
+    "escudo_local": "assets/escudos/recoleta.svg",
+    "escudo_visitante": "assets/escudos/sol-de-america.svg"
   },
   {
     "id": 8,
@@ -85,6 +99,8 @@
     "estado": "proximo",
     "minuto": "-",
     "fecha": "11/11/2026",
-    "estadio": "Parque del Guairá"
+    "estadio": "Parque del Guairá",
+    "escudo_local": "assets/escudos/guairena.svg",
+    "escudo_visitante": "assets/escudos/resistencia.svg"
   }
 ]

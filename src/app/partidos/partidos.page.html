@@ -89,8 +89,18 @@
             <ion-grid>
               <ion-row class="ion-align-items-center ion-text-center">
                 <ion-col size="4">
-                  <ion-avatar [style.background]="colorEquipo(partido.local)" class="team-avatar">
-                    <span class="avatar-initials">{{ iniciales(partido.local) }}</span>
+                  <ion-avatar
+                    [style.background]="partido.escudo_local ? 'transparent' : colorEquipo(partido.local)"
+                    class="team-avatar">
+                    @if (partido.escudo_local) {
+                      <img
+                        [src]="partido.escudo_local"
+                        [alt]="'Escudo de ' + partido.local"
+                        class="escudo"
+                        (error)="quitarEscudo(partido, 'local')" />
+                    } @else {
+                      <span class="avatar-initials">{{ iniciales(partido.local) }}</span>
+                    }
                   </ion-avatar>
                   <p class="team-name">{{ partido.local }}</p>
                 </ion-col>
@@ -107,8 +117,18 @@
                 </ion-col>
 
                 <ion-col size="4">
-                  <ion-avatar [style.background]="colorEquipo(partido.visitante)" class="team-avatar">
-                    <span class="avatar-initials">{{ iniciales(partido.visitante) }}</span>
+                  <ion-avatar
+                    [style.background]="partido.escudo_visitante ? 'transparent' : colorEquipo(partido.visitante)"
+                    class="team-avatar">
+                    @if (partido.escudo_visitante) {
+                      <img
+                        [src]="partido.escudo_visitante"
+                        [alt]="'Escudo de ' + partido.visitante"
+                        class="escudo"
+                        (error)="quitarEscudo(partido, 'visitante')" />
+                    } @else {
+                      <span class="avatar-initials">{{ iniciales(partido.visitante) }}</span>
+                    }
                   </ion-avatar>
                   <p class="team-name">{{ partido.visitante }}</p>
                 </ion-col>
